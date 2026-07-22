@@ -1,0 +1,47 @@
+1.Observe the structureas of a given EMPLOYEE table as below and suggest if this table can be further Normalized
+EMPNO, ENAME, SAL, DEPTNO, DNAME, LOC
+Explain what normal form this table is and how you can make this into next normal form
+Primary Key: EMPNO
+Functional Dependencies:
+EMPNO → ENAME, SAL, DEPTNO
+DEPTNO → DNAME, LOC
+The table is in Second Normal Form (2NF) because it has a single primary key and there are no partial dependencies.
+However, the table is not in Third Normal Form (3NF) because DNAME and LOC depend on DEPTNO rather than directly on EMPNO. This creates a transitive dependency.
+Normalization to 3NF
+EMPLOYEE Table
+EMPNO	ENAME	SAL	DEPTNO
+DEPARTMENT Table
+DEPTNO	DNAME	LOC
+Conclusion
+The given table is in 2NF and can be further normalized to 3NF by separating department details into a DEPARTMENT table.
+
+
+2.Observe the structureas of a given STUDENT table as below and suggest if this table can be further Normalized
+ROLLNO, NAME, AGE, EXAM, MARKS, GRADE Explain what normal form this table is and how you can make this into next normal form
+Composite Primary Key: (ROLLNO, EXAM)
+Functional Dependencies:
+ROLLNO → NAME, AGE
+(ROLLNO, EXAM) → MARKS, GRADE
+The table is in First Normal Form (1NF) because all attributes contain atomic values.
+However, it is not in Second Normal Form (2NF) because NAME and AGE depend only on ROLLNO, which is part of the composite key. This is called a partial dependency.
+Normalization to 2NF
+STUDENT Table
+ROLLNO	NAME	AGE
+RESULT Table
+ROLLNO	EXAM	MARKS	GRADE
+The given table is in 1NF and can be normalized to 2NF by separating student details and examination details.
+
+
+3.Observe the structure of a given EMPLOYEE table and suggest what kind of problem this table has and how to solve the problem EMPNO, PROJECT_NO, NO_OF_DAYS, CUSTOMERNAME In the above table EMPNO AND PROJECT_NO both are together a composite primary
+Functional Dependencies:
+(EMPNO, PROJECT_NO) → NO_OF_DAYS
+PROJECT_NO → CUSTOMERNAME
+The table is in First Normal Form (1NF) because all attributes contain atomic values.
+However, CUSTOMERNAME depends only on PROJECT_NO, which is part of the composite key. This causes a partial dependency.
+Normalization to 2NF
+EMPLOYEE_PROJECT Table
+EMPNO	PROJECT_NO	NO_OF_DAYS
+PROJECT Table
+PROJECT_NO	CUSTOMERNAME
+The problem in the table is partial dependency. It can be resolved by decomposing the table into EMPLOYEE_PROJECT and PROJECT tables, thereby achieving 2NF.
+
