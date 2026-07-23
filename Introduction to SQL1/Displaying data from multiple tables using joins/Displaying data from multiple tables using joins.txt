@@ -1,0 +1,90 @@
+1.Write a query for the HR department to produce the addresses of all departments. Display EMPNO, ENAME, SAL, DNAME and LOC using NATURAL JOIN.
+SELECT EMPNO, ENAME, SAL, DNAME, LOC
+FROM EMP
+NATURAL JOIN DEPT;
+
+2.Display the JOB, MGR, SAL, COMM, and DNAME of employees whose JOB is SALESMAN.
+SELECT JOB, MGR, SAL, COMM, DNAME
+FROM EMP, DEPT
+WHERE EMP.DEPTNO = DEPT.DEPTNO
+AND JOB = 'SALESMAN';
+
+
+3.Display the ENAME, JOB, DEPTNO, and DNAME for all employees who work in DALLAS.
+SELECT ENAME, JOB, EMP.DEPTNO, DNAME
+FROM EMP, DEPT
+WHERE EMP.DEPTNO = DEPT.DEPTNO
+AND LOC = 'DALLAS';
+
+4.Display employee name and employee number along with their manager's name and manager number.
+SELECT E.NAME AS Employee,
+E.EMPNO AS Emp_No,
+M.ENAME AS Manager,
+M.EMPNO AS Mgr_No
+FROM EMP E, EMP M
+WHERE E.MGR = M.EMPNO;
+
+5.Display all employees including KING, who has no manager. Order the results by employee number.
+SELECT E.ENAME AS Employee,
+E.EMPNO AS Emp_No,
+M.ENAME AS Manager,
+M.EMPNO AS Mgr_No
+FROM EMP E
+LEFT JOIN EMP M
+ON E.MGR = M.EMPNO
+ORDER BY E.EMPNO;
+
+6.The HR department needs a report on job grades and salaries. First show the structure of the SALGRADE table. Then display the employee name, job, department name, salary, and grade.
+
+DESC SALGRADE;
+SELECT ENAME,JOB,DNAME,SAL,GRADE
+FROM EMP, DEPT, SALGRADE
+WHERE EMP.DEPTNO = DEPT.DEPTNO
+AND SAL BETWEEN LOSAL AND HISAL;
+
+7.Display the ENAME and DNAME of all employees. Also display those department names which do not have any employees working.
+SELECT ENAME, DNAME
+FROM EMP
+RIGHT OUTER JOIN DEPT
+ON EMP.DEPTNO = DEPT.DEPTNO;
+
+8.Display the names and hire dates of employees who were hired before their managers, along with their managers' names and hire dates.
+SELECT E.ENAME,E.HIREDATE,M.ENAME AS MANAGER,
+M.HIREDATE AS MANAGER_HIREDATE
+FROM EMP E, EMP M
+WHERE E.MGR = M.EMPNO
+AND E.HIREDATE < M.HIREDATE;
+
+9.Display the EMPNO, ENAME, DNAME, and LOC of employees working as CLERK. Use the USING clause.
+SELECT EMPNO,ENAME,DNAME,LOC
+FROM EMP
+JOIN DEPT
+USING (DEPTNO)
+WHERE JOB = 'CLERK';
+
+10.Display the ENAME, SAL, MGR, and DNAME of employees whose salary is more than 2000. Use the ON clause.
+SELECT ENAME,SAL,MGR,DNAME
+FROM EMP
+JOIN DEPT
+ON EMP.DEPTNO = DEPT.DEPTNO
+WHERE SAL > 2000;
+
+11.Display the EMPNO, ENAME, JOB, DEPTNO, DNAME, and LOC of employees. Use LEFT OUTER JOIN.
+SELECT EMPNO,ENAME,JOB,EMP.DEPTNO,
+DNAME,LOC
+FROM EMP
+LEFT OUTER JOIN DEPT
+ON EMP.DEPTNO = DEPT.DEPTNO;
+
+12. Display the ENAME and DNAME of employees. Use RIGHT OUTER JOIN.
+SELECT ENAME,DNAME
+FROM EMP
+RIGHT OUTER JOIN DEPT
+ON EMP.DEPTNO = DEPT.DEPTNO;
+
+13. Display the EMPNO, DNAME, and LOC of employees. Use FULL OUTER JOIN.
+SELECT EMPNO,DNAME,LOC
+FROM EMP
+FULL OUTER JOIN DEPT
+ON EMP.DEPTNO = DEPT.DEPTNO;
+
